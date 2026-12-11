@@ -1,6 +1,6 @@
 # Chacha Mujri Naag 🐍
 
-Nokia 3310 style mein Snake khelo. Safed chashmay wala Naag samosay kha kar points banata hai. Phone ke Menu se Snake ya Phone app kholo. Snake khelte waqt koi call nahi aati.
+Nokia 3310 style mein Snake khelo. Safed chashmay wala Naag samosay kha kar points banata hai. Phone ke Menu se Games, Phone, Call register ya Settings kholo. Snake khelte waqt koi call nahi aati.
 
 [Game file](./index.html) · [GitHub Pages settings](https://github.com/Usman572-lab/CHacha-mujri-naag-/settings/pages)
 
@@ -8,9 +8,18 @@ Nokia 3310 style mein Snake khelo. Safed chashmay wala Naag samosay kha kar poin
 
 1. Upar **Game file** kholo aur **Download raw file** dabao.
 2. Downloads se `index.html` Chrome mein kholo.
-3. **Menu → Snake → Start Game** kholo aur arrow keys se Naag ko chalao. Deewar aur apni dum se bacho.
+3. **Menu → Games → Snake → Start Game** kholo aur arrow keys se Naag ko chalao. Deewar aur apni dum se bacho.
 
 HTML, CSS, JavaScript aur sound clips isi file mein hain. ZIP extract karne, npm chalane ya alag MP3 upload karne ki zaroorat nahi.
+
+## Phone ka menu
+
+Standby screen par ghari dekho aur **Menu** dabao. **2 / 8** ya up/down arrows se list mein chalo, **5 / OK** se item kholo aur **7** se ek screen peechay jao.
+
+- **Games → Snake** se game shuru hoti hai.
+- **Phone** se contact chuno aur uski simulated call suno.
+- **Call register** mein aakhri paanch calls ka naam, waqt aur answered, rejected ya missed status isi browser mein save hota hai.
+- **Settings** mein awaaz, Snake ki speed aur phone ka cover badlo.
 
 ## Controls
 
@@ -43,11 +52,11 @@ Game ki battery 0% par round khatam ho jata hai. Naye round mein battery phir fu
 
 **Menu → Phone** kholo. Ammi, Chacha, Halwai, Dost ya Unknown chuno. Sirf tumhare contact select karne par simulated incoming call bajti hai. **Accept** se caller ki awaaz aur call timer shuru hote hain. **Reject** ya **End Call** se contacts par wapas aate ho.
 
-Menu mein **2/8** ya arrows se chuno aur **5/OK** se kholo. Touch par seedha naam dabao. Snake se **7** daba kar niklo, Phone use karo aur **Apps → Snake → Resume** se usi round ko jaari rakho.
+Menu mein **2/8** ya arrows se chuno aur **5/OK** se kholo. Touch par seedha naam dabao. Snake se **7** daba kar niklo, Phone use karo aur **Games → Snake → Resume** se usi round ko jaari rakho.
 
 ## Meme sounds
 
-- Khana khane par reactions badalti hain. Har 50 points par nayi meme aati hai.
+- Khana khane par reactions badalti hain. Har 50 points par Roman Urdu meme screen par aati hai. Phone usay bol kar nahi parhta.
 - Crash par chashma uchhalta hai aur **Waah Kya Scene Hai** ka alag sound bajta hai.
 - Agar awaaz na aaye to pehle game start karo, phir **&#42;** se sound check karo. Chrome ka tab aur device volume bhi check kar lo. Clip na chalne par game generated sound effect use karti hai.
 
