@@ -475,6 +475,15 @@ body { background-color: var(--sky, #c7d8ef); transition:background-color .22s; 
 }
 #ribbon.sms { background:#1a3423; color:#cdf393; padding:0 2cqw; margin:0; }
 #ribbon.sms #faceIcon { display:none; }
+#systemMenu{position:absolute;inset:0;z-index:8;background:#b7cf8c;color:#203523;display:flex;flex-direction:column;justify-content:center;padding:5%;font: bold clamp(11px,4cqw,18px)/1.15 monospace}
+#systemMenu[hidden]{display:none}
+#systemMenu small{letter-spacing:.12em;font-size:.67em}
+#systemMenu h2{font-size:1.35em;margin:.2em 0 .45em;border-bottom:2px solid;padding-bottom:.15em}
+#systemMenu button{font:inherit;text-align:left;color:inherit;background:transparent;border:0;padding:.18em .4em;cursor:pointer}
+#systemMenu button[aria-current=true]{background:#203523;color:#c8dfa1}
+#systemMenu button[aria-current=true]:before{content:'› '}
+.phone.system .stats>span:nth-child(2),.phone.system .stats>span:nth-child(3),.phone.system #speedLabel,.phone.system #faceIcon,.phone.system #buffs{visibility:hidden}
+.phone.system:not(.in-call) .stats .phoneLine,.phone.system #clock{display:inline-flex}
 </style>
 </head>
 <body>
@@ -495,7 +504,7 @@ body { background-color: var(--sky, #c7d8ef); transition:background-color .22s; 
             <strong id="speedLabel">Slow</strong>
             <span id="battery" class="battery" role="meter" aria-label="Game battery" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" title="100%"><i id="charge"></i></span>
           </div>
-          <div class="panel">
+          <div class="panel"><section id="systemMenu" aria-label="Phone menu"></section>
             <canvas id="game" width="400" height="400" tabindex="-1" aria-label="Snake board. Swipe or use the arrow keys to move."></canvas>
             <div id="specs" hidden><i></i><i></i></div>
             <div id="guide" hidden role="dialog" aria-labelledby="guideTitle">
@@ -550,9 +559,9 @@ body { background-color: var(--sky, #c7d8ef); transition:background-color .22s; 
       <button data-key="4" data-dir="left" aria-label="4, left">4<span>GHI</span><b aria-hidden="true"></b></button>
       <button data-key="5" id="key5" aria-label="5, start or pause">5<span>JKL</span><b aria-hidden="true"></b></button>
       <button data-key="6" data-dir="right" aria-label="6, right">6<span>MNO</span><b aria-hidden="true"></b></button>
-      <button class="action" data-key="7" id="key7" aria-label="Enable or disable calls" title="Enable or disable calls">7<span>CALLS</span></button>
+      <button class="action" data-key="7" id="key7" aria-label="Back to menu" title="Back to menu">7<span>BACK</span></button>
       <button data-key="8" data-dir="down" aria-label="8, down">8<span>TUV</span><b aria-hidden="true"></b></button>
-      <button class="action" data-key="9" id="key9" aria-label="Try a fake call" title="Try a fake call">9<span>RING</span></button>
+      <button class="action" data-key="9" id="key9" aria-label="9" title="9">9<span>WXYZ</span></button>
       <button data-key="star" aria-label="Toggle sound">*<span>SND</span></button>
       <button data-key="0" aria-label="0, start or pause">0<span>+</span></button>
       <button data-key="hash" aria-label="Start or pause">#<span>OK</span></button>
@@ -1058,13 +1067,13 @@ body { background-color: var(--sky, #c7d8ef); transition:background-color .22s; 
     mirchi:'Mirchi · 2x', ghost:'Ghost mode!', shield:'Shield ready', charge:'Battery +45%'
   };
   let mode = 'home';
-  let elapsed = 0, lastUpdate = 0, nextMove = 0, nextCall = 0;
+  let elapsed = 0, lastUpdate = 0, nextMove = 0;
   let battery = 100;
   let shield = false, slip = 0, nextBonus = 'shield', foodIndex = 0;
   let until = {ghost:0,mirchi:0};
   let toast = '', toastUntil = 0, meme = '', memeUntil = 0;
   let endTimer, callTimer, lastJoke = -1;
-  let callsEnabled = read('naagCalls') !== 'off';
+  let screen = 'standby', selection = 0, savedMode = 'home';
   let nickname = 0;
 
   function read(key) {
@@ -1121,7 +1130,7 @@ body { background-color: var(--sky, #c7d8ef); transition:background-color .22s; 
     shield = false;
     battery = 100;
     until = {ghost:0,mirchi:0};
-    nextCall = 18000;
+
     toastUntil = memeUntil = 0;
     food = bonus = charger = null;
     nextBonus = 'shield';
@@ -1159,7 +1168,7 @@ body { background-color: var(--sky, #c7d8ef); transition:background-color .22s; 
     for (const end of [until.ghost,until.mirchi]) {
       if (end > elapsed) wake = Math.min(wake,end);
     }
-    if (callsEnabled) wake = Math.min(wake,nextCall);
+
     timer = setTimeout(update,Math.max(1,Math.ceil(wake-elapsed)));
   }
   function advanceClock() {
@@ -1178,10 +1187,7 @@ body { background-color: var(--sky, #c7d8ef); transition:background-color .22s; 
       finish('battery');
       return;
     }
-    if (callsEnabled && elapsed >= nextCall) {
-      ring();
-      return;
-    }
+
     if (boosted && !remaining('mirchi') && nextMove > elapsed && !slip) {
       nextMove += nextMove - elapsed;
     }
@@ -1445,6 +1451,7 @@ body { background-color: var(--sky, #c7d8ef); transition:background-color .22s; 
     }));
   }
   function status() {
+    if (screen !== 'snake' && mode !== 'ring' && mode !== 'talk') return;
     const percent = Math.ceil(battery);
     charge.style.width = percent + '%';
     indicator.classList.toggle('low',percent <= 25);
@@ -1452,7 +1459,7 @@ body { background-color: var(--sky, #c7d8ef); transition:background-color .22s; 
     indicator.setAttribute('aria-valuenow',percent);
     showBuffs();
     buffs.hidden = mode !== 'play' || !!notice;
-    let line = '1 Colour · 3 Guide · 9 Ring';
+    let line = '1 Colour · 3 Guide · 7 Menu';
     let face = expression();
     const special = mode === 'play' && elapsed < memeUntil && !notice;
     ribbon.classList.toggle('meme',special);
@@ -1592,7 +1599,7 @@ body { background-color: var(--sky, #c7d8ef); transition:background-color .22s; 
     const caption = byId('caption');
     if (caption.textContent !== text) caption.textContent = text;
   }
-  let callReturn, connectedAt, clockTimer;
+  let connectedAt, clockTimer;
   const phone = document.querySelector('.phone');
   const duration = byId('duration');
   const twoDigits = value => String(value).padStart(2,'0');
@@ -1638,15 +1645,17 @@ body { background-color: var(--sky, #c7d8ef); transition:background-color .22s; 
     }
   }
 
-  function ring() {
-    if (!['play','home','paused','over','won'].includes(mode)) return;
+  function ring(contact) {
+    if (screen !== 'phone' || mode === 'ring' || mode === 'talk') return;
+    unlockAudio();
+    byId('systemMenu').hidden = true;
+    overlay.inert = false;
     clearTimeout(noticeTimer);
     notice = '';
-    callReturn = mode;
-    if (mode === 'play') freeze();
+
     mode = 'ring';
-    nextCall = elapsed + 40000;
-    nickname = (nickname+1) % callers.length;
+
+    nickname = contact;
     updateCallScreen();
     show(callers[nickname].name,'','');
     playCallAudio();
@@ -1669,38 +1678,73 @@ body { background-color: var(--sky, #c7d8ef); transition:background-color .22s; 
     clearTimeout(callTimer);
     stopSound();
     phoneTrack = null;
-    mode = callReturn;
+    mode = savedMode;
     updateCallScreen();
-    if (mode === 'play' && !missed && !document.hidden) {
-      startPlay();
-    } else if (mode === 'play' || mode === 'paused') {
-      mode = 'paused';
-      show(missed ? 'Missed call' : 'Paused', 'Score ' + score, 'Resume');
-    } else if (mode === 'home') {
-      overlay.classList.remove('ringing');
-      byId('caller').hidden = byId('handset').hidden = byId('answerRow').hidden = true;
+    openMenu('phone',nickname,missed ? 'Missed call' : rejected ? 'Call rejected' : 'Call ended');
+  }
+
+  function openMenu(destination, selected = 0, result = '') {
+    if (screen === 'snake') {
+      if (mode === 'crash') return;
+      if (mode === 'guide') toggleGuide();
+      if (mode === 'play') pause();
+      savedMode = mode;
+      stopSound();
+      stopVoice();
+    }
+    screen = destination;
+    selection = selected;
+    const menu = byId('systemMenu');
+    menu.hidden = false;
+    overlay.inert = true;
+    phone.classList.add('system');
+    speedControl.disabled = true;
+    updateClock();
+    const items = screen === 'standby' ? ['Menu'] : screen === 'apps' ? ['Snake','Phone'] : callers.map(c=>c.name);
+    const title = screen === 'standby' ? 'Nokia 3310' : screen === 'apps' ? 'Apps' : 'Phone';
+    const label = document.createElement('small');
+    label.textContent = screen === 'phone' ? 'SIMULATE INCOMING CALL' : 'GSM  •  PERSONAL';
+    const heading = document.createElement('h2');
+    heading.textContent = title;
+    menu.replaceChildren(label,heading);
+    items.forEach((name,i)=>{
+      const button = document.createElement('button');
+      button.textContent = name;
+      button.setAttribute('aria-label',name);
+      button.setAttribute('aria-current',String(i === selection));
+      button.onclick = ()=>{selection=i; selectItem();};
+      menu.append(button);
+    });
+    byId('note').textContent = result || (screen === 'standby' ? '5 Menu' : '2/8 Scroll · 5 Open · 7 Back');
+    menu.querySelector('[aria-current=true]').focus({preventScroll:true});
+  }
+  function selectItem() {
+    if (screen === 'standby') return openMenu('apps');
+    if (screen === 'phone') return ring(selection);
+    if (selection === 1) return openMenu('phone');
+    screen = 'snake';
+    phone.classList.remove('system');
+    byId('systemMenu').hidden = true;
+    overlay.inert = false;
+    speedControl.disabled = false;
+    mode = savedMode;
+    if (mode === 'home') {
+      show('','','Start Game');
       byId('title').classList.remove('hidden');
       message.classList.add('hidden');
       detail.classList.add('hidden');
-      startBtn.hidden = false;
-      startBtn.textContent = 'Start Game';
-      status();
-    } else {
-      show(mode === 'won' ? 'You Win!' : 'Game Over','Score ' + score + ' · Best ' + best, 'Play Again');
-    }
-    if (rejected && callsEnabled && !document.hidden) {
-      notify('SMS · ' + callers[nickname].sms,3700);
-    } else if (automatic) {
-      notify('Call ended · ' + duration.textContent,1800);
-    }
+    } else show(mode === 'paused' ? 'Paused' : mode === 'won' ? 'You win!' : 'Game Over','Score ' + score,mode === 'paused' ? 'Resume' : 'Play Again');
+    startBtn.focus();
   }
-  function toggleCalls() {
-    callsEnabled = !callsEnabled;
-    save('naagCalls',callsEnabled ? 'on':'off');
-    byId('key7').setAttribute('aria-pressed', String(callsEnabled));
-    if (callsEnabled) nextCall = elapsed + 18000;
-    if (!callsEnabled && mode === 'ring') endCall(true);
-    notify(callsEnabled ? 'Fake calls on' : 'Fake calls off');
+  function backToMenu() {
+    if (mode === 'ring' || mode === 'talk') return endCall();
+    openMenu(screen === 'apps' || screen === 'standby' ? 'standby' : 'apps',screen === 'phone' ? 1 : 0);
+  }
+  function navigate(dir) {
+    if (mode === 'ring' || mode === 'talk') return;
+    if (screen === 'snake') return mode === 'guide' ? nextPage() : setDirection(dir);
+    const count = byId('systemMenu').querySelectorAll('button').length;
+    openMenu(screen,(selection + (dir === 'down' || dir === 'right' ? 1 : count-1)) % count);
   }
   function changeColor() {
     const root = document.documentElement;
@@ -1718,7 +1762,7 @@ body { background-color: var(--sky, #c7d8ef); transition:background-color .22s; 
     ]],
     ['Nokia keys',[
       ['2 4 6 8','Move or swipe'],['5','Start / pause / resume'],['1','Change phone colour'],
-      ['3','Open or close guide'],['7','Fake calls on / off'],['9','Try a fake call'],
+      ['3','Open or close guide'],['7','Fake calls on / off'],['9','9'],
       ['*','Sound on / off']
     ]],
     ['Tips',[
@@ -1775,6 +1819,7 @@ body { background-color: var(--sky, #c7d8ef); transition:background-color .22s; 
     if (mode === 'guide') return toggleGuide();
     if (mode === 'ring') return answer();
     if (mode === 'talk') return endCall();
+    if (screen !== 'snake') return selectItem();
     if (mode === 'play') return pause();
     if (mode === 'crash') return;
     unlockAudio();
@@ -1808,16 +1853,22 @@ body { background-color: var(--sky, #c7d8ef); transition:background-color .22s; 
 
   function keyAction(key) {
     if (key === 'star') return toggleSound();
-    if (key === '7') return toggleCalls();
+    if (key === '7') return backToMenu();
     if (mode === 'ring' || mode === 'talk') {
       if (key === '3' || key === '0') return endCall();
       if (key === '1' && mode === 'talk') return toggleSound();
       if (['1','5','9','hash'].includes(key)) return primary();
       return;
     }
+    if (screen !== 'snake') {
+      if (['5','0','hash'].includes(key)) return selectItem();
+      const dir = keyButtons[key]?.dataset.dir;
+      if (dir) navigate(dir);
+      return;
+    }
     if (key === '1') return changeColor();
     if (key === '3') return toggleGuide();
-    if (key === '9') return ring();
+
     if (['5','0','hash'].includes(key)) return primary();
     if (mode === 'guide') return nextPage();
     const name = keyButtons[key]?.dataset.dir;
@@ -1838,9 +1889,9 @@ body { background-color: var(--sky, #c7d8ef); transition:background-color .22s; 
   document.querySelectorAll('.dpad [data-dir]').forEach(button=>{
     const name = button.dataset.dir;
     pad[name] = button;
-    button.addEventListener('click',()=>mode === 'guide' ? nextPage() : setDirection(name));
+    button.addEventListener('click',()=>navigate(name));
   });
-  byId('key7').setAttribute('aria-pressed',String(callsEnabled));
+
   byId('answer').addEventListener('click',answer);
   byId('decline').addEventListener('click',()=>endCall());
   byId('guidePage').addEventListener('click',nextPage);
@@ -1860,7 +1911,7 @@ body { background-color: var(--sky, #c7d8ef); transition:background-color .22s; 
     if (event.key === 'Escape') {
       if (mode === 'guide') toggleGuide();
       else if (mode === 'ring' || mode === 'talk') endCall();
-      else pause();
+      else backToMenu();
       return;
     }
     let button;
@@ -1890,6 +1941,8 @@ body { background-color: var(--sky, #c7d8ef); transition:background-color .22s; 
   });
   drawTitle();
   status();
+  openMenu('standby');
+  setInterval(()=>{if(screen !== 'snake') updateClock();},1000);
 
 })();
 </script>
