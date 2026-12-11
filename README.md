@@ -21,6 +21,12 @@ Standby screen par ghari dekho aur **Menu** dabao. **2 / 8** ya up/down arrows s
 - **Call register** mein aakhri paanch calls ka naam, waqt aur answered, rejected ya missed status isi browser mein save hota hai.
 - **Settings** mein awaaz, Snake ki speed aur phone ka cover badlo.
 
+## 3310 Simulator
+
+**Menu → Games → 3310 Simulator** kholo. Udte Nokia ko **2 / 8**, arrow keys ya screen ke ▲ / ▼ se teen lanes mein chalao. Daraar wali eent se guzro aur ek point lo. Pakki deewar se takkar par round khatam hota hai. Speed waqt ke saath barhti hai aur best score isi browser mein save hota hai.
+
+**5** se start, pause, resume ya retry karo. **7** se Games par wapas aao. Yeh [dymon ke Nokia 3310 Simulator](https://dymon.itch.io/nokia-3310-simulator) ke gameplay ki browser recreation hai. Pixel art aur sound effects isi HTML mein bante hain.
+
 ## Controls
 
 | Button | Kaam |
@@ -56,7 +62,7 @@ Menu mein **2/8** ya arrows se chuno aur **5/OK** se kholo. Touch par seedha naa
 
 ## Meme sounds
 
-- Khana khane par reactions badalti hain. Har 50 points par Roman Urdu meme screen par aati hai. Phone usay bol kar nahi parhta.
+- Har food ki do apni Roman Urdu punchlines aur chhoti 8-bit dhunein hain. Banana par “Kelay ne drift maari!” aur mirchi par “Lassi! Jaldi!” aa sakti hain. Har 50 points par Roman Urdu meme screen par aati hai. Phone usay bol kar nahi parhta.
 - Crash par chashma uchhalta hai aur **Waah Kya Scene Hai** ka alag sound bajta hai.
 - Agar awaaz na aaye to pehle game start karo, phir **&#42;** se sound check karo. Chrome ka tab aur device volume bhi check kar lo. Clip na chalne par game generated sound effect use karti hai.
 
