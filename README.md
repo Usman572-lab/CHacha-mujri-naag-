@@ -1,6 +1,6 @@
 # Chacha Mujri Naag 🐍
 
-Nokia 3310 style mein Snake khelo. Safed chashmay wala Naag samosay kha kar points banata hai. Beech mein Ammi ki call aa jaye to uthani hai ya kaatni hai, woh tumhari marzi!
+Nokia 3310 style mein Snake khelo. Safed chashmay wala Naag samosay kha kar points banata hai. Phone ke Menu se Snake ya Phone app kholo. Snake khelte waqt koi call nahi aati.
 
 [Game file](./index.html) · [GitHub Pages settings](https://github.com/Usman572-lab/CHacha-mujri-naag-/settings/pages)
 
@@ -8,7 +8,7 @@ Nokia 3310 style mein Snake khelo. Safed chashmay wala Naag samosay kha kar poin
 
 1. Upar **Game file** kholo aur **Download raw file** dabao.
 2. Downloads se `index.html` Chrome mein kholo.
-3. **5** dabao aur arrow keys se Naag ko chalao. Deewar aur apni dum se bacho.
+3. **Menu → Snake → Start Game** kholo aur arrow keys se Naag ko chalao. Deewar aur apni dum se bacho.
 
 HTML, CSS, JavaScript aur sound clips isi file mein hain. ZIP extract karne, npm chalane ya alag MP3 upload karne ki zaroorat nahi.
 
@@ -22,8 +22,7 @@ HTML, CSS, JavaScript aur sound clips isi file mein hain. ZIP extract karne, npm
 | Speed button | Slow → Normal → Fast. Game Slow se shuru hoti hai |
 | 1 | Phone ka rang badlo |
 | 3 | Guide kholo ya band karo |
-| 7 | Automatic fake calls on/off |
-| 9 | Abhi ek fake call try karo |
+| 7 / Esc | App se menu mein wapas jao. Chalta round pause ho jata hai |
 | * | Sound on/off |
 
 ## Khana aur power-ups
@@ -40,11 +39,11 @@ HTML, CSS, JavaScript aur sound clips isi file mein hain. ZIP extract karne, npm
 
 Game ki battery 0% par round khatam ho jata hai. Naye round mein battery phir full hoti hai. Best score isi browser mein save hota hai. Online leaderboard nahi hai.
 
-## Fake calls
+## Phone app aur calls
 
-**9** dabao, phir **Accept** ya **Reject** chuno. Call ke waqt game ruk jaati hai. **5** se call uthao aur dobara **5** se kaat do. **3** ya **0** se reject ya end bhi kar sakte ho. Missed call ke baad **5** se game resume karo.
+**Menu → Phone** kholo. Ammi, Chacha, Halwai, Dost ya Unknown chuno. Sirf tumhare contact select karne par simulated incoming call bajti hai. **Accept** se caller ki awaaz aur call timer shuru hote hain. **Reject** ya **End Call** se contacts par wapas aate ho.
 
-Ammi, Chacha, Halwai, Dost aur Unknown ke alag dialogues hain. Automatic calls on hon to pehli call 18 seconds ki gameplay ke baad aati hai. Yeh sirf game ka hissa hai, asli phone call nahi hoti.
+Menu mein **2/8** ya arrows se chuno aur **5/OK** se kholo. Touch par seedha naam dabao. Snake se **7** daba kar niklo, Phone use karo aur **Apps → Snake → Resume** se usi round ko jaari rakho.
 
 ## Meme sounds
 
