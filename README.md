@@ -4,7 +4,7 @@ Nokia 3310 style mein Snake khelo. Safed chashmay wala Naag samosay kha kar poin
 
 [Made by Usman · View portfolio](https://usman-front-end-portfolio.steelybough.chatgpt.site/)
 
-[Game file](./index.html) · [GitHub Pages settings](https://github.com/Usman572-lab/CHacha-mujri-naag-/settings/pages)
+[Play Nokia 3310 Snake online](https://usman572-lab.github.io/CHacha-mujri-naag-/) · [Game file](./index.html) · [GitHub Pages settings](https://github.com/Usman572-lab/CHacha-mujri-naag-/settings/pages)
 
 ## Chromebook par kaise khelo
 
@@ -73,6 +73,6 @@ Menu mein **2/8** ya arrows se chuno aur **5/OK** se kholo. Touch par seedha naa
 1. [Settings → Pages](https://github.com/Usman572-lab/CHacha-mujri-naag-/settings/pages) kholo.
 2. **Build and deployment** mein **Source** se **Deploy from a branch** chuno.
 3. Branch **main** aur folder **/(root)** select karke **Save** dabao.
-4. Deployment complete hone par **Visit site** dabao. [Game ka link](https://usman572-lab.github.io/CHacha-mujri-naag-/) publish hone ke baad chalega.
+4. Deployment complete hone par **Visit site** dabao. [Live game kholo](https://usman572-lab.github.io/CHacha-mujri-naag-/).
 
 Update ke baad purani game dikhe to Chromebook par **Ctrl + Shift + R** dabao.
