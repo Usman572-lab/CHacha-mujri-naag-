@@ -2,6 +2,8 @@
 
 Nokia 3310 style mein Snake khelo. Safed chashmay wala Naag samosay kha kar points banata hai. Phone ke Menu se Games, Phone, Call register ya Settings kholo. Snake khelte waqt koi call nahi aati.
 
+[Made by Usman · View portfolio](https://usman-front-end-portfolio.steelybough.chatgpt.site/)
+
 [Game file](./index.html) · [GitHub Pages settings](https://github.com/Usman572-lab/CHacha-mujri-naag-/settings/pages)
 
 ## Chromebook par kaise khelo
